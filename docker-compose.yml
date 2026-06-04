@@ -1,0 +1,43 @@
+services:
+
+  mysql-db:
+    image: mysql:8.0
+    container_name: greenspace-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: greensdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - greenspace-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+
+  springboot-app:
+    build: .
+    container_name: greenspace-app
+    restart: on-failure
+    ports:
+      - "8087:8087"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/greensdb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    networks:
+      - greenspace-network
+
+networks:
+  greenspace-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
