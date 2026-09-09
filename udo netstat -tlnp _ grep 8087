@@ -1,0 +1,20 @@
+[0;1;32m●[0m greenspace-backend.service - GreenSpace Backend Service
+     Loaded: loaded (/etc/systemd/system/greenspace-backend.service; enabled; vendor preset: enabled)
+     Active: [0;1;32mactive (running)[0m since Sat 2026-06-06 06:25:33 UTC; 30s ago
+   Main PID: 137651 (java)
+      Tasks: 37 (limit: 9474)
+     Memory: 313.0M
+        CPU: 15.199s
+     CGroup: /system.slice/greenspace-backend.service
+             └─137651 /usr/bin/java -jar /opt/greenspace_backend/target/greenspace-0.0.1-SNAPSHOT.jar
+
+Jun 06 06:25:39 api java[137651]:         Maximum pool size: undefined/unknown
+Jun 06 06:25:40 api java[137651]: 2026-06-06T06:25:40.354Z  INFO 137651 --- [greenspace] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Jun 06 06:25:40 api java[137651]: 2026-06-06T06:25:40.454Z  INFO 137651 --- [greenspace] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+Jun 06 06:25:40 api java[137651]: 2026-06-06T06:25:40.561Z  INFO 137651 --- [greenspace] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+Jun 06 06:25:40 api java[137651]: 2026-06-06T06:25:40.862Z  WARN 137651 --- [greenspace] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+Jun 06 06:25:41 api java[137651]: 2026-06-06T06:25:41.481Z  INFO 137651 --- [greenspace] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8087 (http) with context path '/'
+Jun 06 06:25:41 api java[137651]: 2026-06-06T06:25:41.508Z  INFO 137651 --- [greenspace] [           main] c.gs.greenspace.GreenspaceApplication    : Started GreenspaceApplication in 7.126 seconds (process running for 8.246)
+Jun 06 06:25:54 api java[137651]: 2026-06-06T06:25:54.676Z  INFO 137651 --- [greenspace] [nio-8087-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+Jun 06 06:25:54 api java[137651]: 2026-06-06T06:25:54.677Z  INFO 137651 --- [greenspace] [nio-8087-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+Jun 06 06:25:54 api java[137651]: 2026-06-06T06:25:54.679Z  INFO 137651 --- [greenspace] [nio-8087-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms

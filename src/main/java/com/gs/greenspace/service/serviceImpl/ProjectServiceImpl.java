@@ -53,15 +53,14 @@ public class ProjectServiceImpl implements ProjectService {
         dto.setName(entity.getName());
         dto.setSub(entity.getSub());
         dto.setCategory(entity.getCategory());
-        dto.setMainImage(toBase64(entity.getMainImage()));
-        dto.setSubImage1(toBase64(entity.getSubImage1()));
-        dto.setSubImage2(toBase64(entity.getSubImage2()));
-        dto.setSubImage3(toBase64(entity.getSubImage3()));
-        dto.setSubImage4(toBase64(entity.getSubImage4()));
-        dto.setSubImage5(toBase64(entity.getSubImage5()));
+        dto.setMainImage(entity.getMainImage()  != null ? "/api/projects/" + entity.getId() + "/image/main" : null);
+        dto.setSubImage1(entity.getSubImage1() != null ? "/api/projects/" + entity.getId() + "/image/sub1" : null);
+        dto.setSubImage2(entity.getSubImage2() != null ? "/api/projects/" + entity.getId() + "/image/sub2" : null);
+        dto.setSubImage3(entity.getSubImage3() != null ? "/api/projects/" + entity.getId() + "/image/sub3" : null);
+        dto.setSubImage4(entity.getSubImage4() != null ? "/api/projects/" + entity.getId() + "/image/sub4" : null);
+        dto.setSubImage5(entity.getSubImage5() != null ? "/api/projects/" + entity.getId() + "/image/sub5" : null);
         return dto;
     }
-
     // -----------------------------------------------------------------------
     // CREATE
     // -----------------------------------------------------------------------
@@ -217,5 +216,22 @@ public class ProjectServiceImpl implements ProjectService {
                         HttpStatus.NOT_FOUND, "Project not found with id: " + id));
 
         projectsRepository.delete(entity);
+    }
+
+    @Override
+    public byte[] getProjectImage(Long id, String slot) {
+        ProjectsEntity entity = projectsRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Project not found with id: " + id));
+
+        return switch (slot) {
+            case "main" -> entity.getMainImage();
+            case "sub1" -> entity.getSubImage1();
+            case "sub2" -> entity.getSubImage2();
+            case "sub3" -> entity.getSubImage3();
+            case "sub4" -> entity.getSubImage4();
+            case "sub5" -> entity.getSubImage5();
+            default     -> null;
+        };
     }
 }

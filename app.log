@@ -1,0 +1,56 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.5)
+
+2026-09-01T12:57:59.117Z  INFO 5455 --- [greenspace] [           main] c.gs.greenspace.GreenspaceApplication    : Starting GreenspaceApplication v0.0.1-SNAPSHOT using Java 21.0.12 with PID 5455 (/opt/greenspace_backend/target/greenspace-0.0.1-SNAPSHOT.jar started by root in /opt/greenspace_backend)
+2026-09-01T12:57:59.125Z  INFO 5455 --- [greenspace] [           main] c.gs.greenspace.GreenspaceApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-09-01T12:58:00.912Z  INFO 5455 --- [greenspace] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-09-01T12:58:01.082Z  INFO 5455 --- [greenspace] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 146 ms. Found 5 JPA repository interfaces.
+2026-09-01T12:58:02.455Z  INFO 5455 --- [greenspace] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8087 (http)
+2026-09-01T12:58:02.514Z  INFO 5455 --- [greenspace] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-09-01T12:58:02.516Z  INFO 5455 --- [greenspace] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-09-01T12:58:02.590Z  INFO 5455 --- [greenspace] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3089 ms
+2026-09-01T12:58:03.452Z  INFO 5455 --- [greenspace] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-09-01T12:58:03.605Z  INFO 5455 --- [greenspace] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-09-01T12:58:04.731Z  INFO 5455 --- [greenspace] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-09-01T12:58:04.789Z  INFO 5455 --- [greenspace] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-09-01T12:58:05.127Z  INFO 5455 --- [greenspace] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@37c87fcc
+2026-09-01T12:58:05.129Z  INFO 5455 --- [greenspace] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-09-01T12:58:05.277Z  INFO 5455 --- [greenspace] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/greenspace_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: greenspace_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-09-01T12:58:06.697Z  INFO 5455 --- [greenspace] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-09-01T12:58:06.824Z  INFO 5455 --- [greenspace] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-09-01T12:58:06.943Z  INFO 5455 --- [greenspace] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-09-01T12:58:07.214Z  WARN 5455 --- [greenspace] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-09-01T12:58:07.609Z  INFO 5455 --- [greenspace] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8087 (http) with context path '/'
+2026-09-01T12:58:07.621Z  INFO 5455 --- [greenspace] [           main] c.gs.greenspace.GreenspaceApplication    : Started GreenspaceApplication in 9.491 seconds (process running for 10.263)
+Hibernate: select le1_0.id,le1_0.created_at,le1_0.password,le1_0.updated_at,le1_0.username from admin_users le1_0 where le1_0.username=?
+2026-09-01T12:58:33.330Z  INFO 5455 --- [greenspace] [nio-8087-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-09-01T12:58:33.330Z  INFO 5455 --- [greenspace] [nio-8087-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-09-01T12:58:33.332Z  INFO 5455 --- [greenspace] [nio-8087-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+Hibernate: select pe1_0.id,pe1_0.category,pe1_0.main_image,pe1_0.name,pe1_0.sub,pe1_0.sub_image_1,pe1_0.sub_image_2,pe1_0.sub_image_3,pe1_0.sub_image_4,pe1_0.sub_image_5 from projects pe1_0
+Hibernate: select pe1_0.id,pe1_0.category,pe1_0.main_image,pe1_0.name,pe1_0.sub,pe1_0.sub_image_1,pe1_0.sub_image_2,pe1_0.sub_image_3,pe1_0.sub_image_4,pe1_0.sub_image_5 from projects pe1_0
+Hibernate: select pe1_0.id,pe1_0.category,pe1_0.main_image,pe1_0.name,pe1_0.sub,pe1_0.sub_image_1,pe1_0.sub_image_2,pe1_0.sub_image_3,pe1_0.sub_image_4,pe1_0.sub_image_5 from projects pe1_0
+Hibernate: select pe1_0.id,pe1_0.category,pe1_0.main_image,pe1_0.name,pe1_0.sub,pe1_0.sub_image_1,pe1_0.sub_image_2,pe1_0.sub_image_3,pe1_0.sub_image_4,pe1_0.sub_image_5 from projects pe1_0
+Hibernate: select pe1_0.id,pe1_0.category,pe1_0.main_image,pe1_0.name,pe1_0.sub,pe1_0.sub_image_1,pe1_0.sub_image_2,pe1_0.sub_image_3,pe1_0.sub_image_4,pe1_0.sub_image_5 from projects pe1_0
+2026-09-01T13:29:35.917Z  INFO 5455 --- [greenspace] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-09-01T13:29:35.922Z  INFO 5455 --- [greenspace] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-09-01T13:29:35.928Z  INFO 5455 --- [greenspace] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-09-01T13:29:35.932Z  INFO 5455 --- [greenspace] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-09-01T13:29:35.940Z  INFO 5455 --- [greenspace] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

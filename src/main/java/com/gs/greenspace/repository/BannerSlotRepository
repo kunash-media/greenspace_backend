@@ -1,0 +1,8 @@
+package com.gs.greenspace.repository;
+import com.gs.greenspace.entity.BannerSlotEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface BannerSlotRepository extends JpaRepository<BannerSlotEntity, Long> {
+}

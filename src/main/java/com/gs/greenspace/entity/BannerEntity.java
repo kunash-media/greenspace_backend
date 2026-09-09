@@ -1,125 +1,46 @@
 package com.gs.greenspace.entity;
-
+ 
 import jakarta.persistence.*;
+
 import java.util.ArrayList;
+
 import java.util.List;
-
+ 
 @Entity
+
 @Table(name = "banners")
+
 public class BannerEntity {
+ 
     @Id
+
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
-
+ 
     @Column(name = "page_name")
+
     private String pageName;
+ 
+    @OneToMany(mappedBy = "banner", cascade = CascadeType.ALL, orphanRemoval = true)
 
-    @Column(name = "header")
-    private String header;
-
-    @Column(name = "text", columnDefinition = "TEXT")
-    private String text;
-
-    @ElementCollection
-    @CollectionTable(name = "banner_file_one", joinColumns = @JoinColumn(name = "banner_id"))
-    @Column(name = "file_data", columnDefinition = "LONGBLOB")
-    private List<byte[]> bannerFileOne = new ArrayList<>();
-
-    @Column(name = "banner_file_two", columnDefinition = "LONGBLOB")
-    private byte[] bannerFileTwo;
-
-    @Column(name = "banner_file_three", columnDefinition = "LONGBLOB")
-    private byte[] bannerFileThree;
-
-    @Column(name = "banner_file_four", columnDefinition = "LONGBLOB")
-    private byte[] bannerFileFour;
-
-    // Default constructor
+    private List<BannerSlotEntity> slots = new ArrayList<>();
+ 
     public BannerEntity() {}
 
-    // Constructor with parameters
-    public BannerEntity(String pageName, String header, String text) {
-        this.pageName = pageName;
-        this.header = header;
-        this.text = text;
-    }
+    public BannerEntity(String pageName) { this.pageName = pageName; }
+ 
+    public Long getId() { return id; }
 
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+    public void setId(Long id) { this.id = id; }
+ 
+    public String getPageName() { return pageName; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public void setPageName(String pageName) { this.pageName = pageName; }
+ 
+    public List<BannerSlotEntity> getSlots() { return slots; }
 
-    public String getPageName() {
-        return pageName;
-    }
+    public void setSlots(List<BannerSlotEntity> slots) { this.slots = slots; }
 
-    public void setPageName(String pageName) {
-        this.pageName = pageName;
-    }
-
-    public String getHeader() {
-        return header;
-    }
-
-    public void setHeader(String header) {
-        this.header = header;
-    }
-
-    public String getText() {
-        return text;
-    }
-
-    public void setText(String text) {
-        this.text = text;
-    }
-
-    public List<byte[]> getBannerFileOne() {
-        return bannerFileOne;
-    }
-
-    public void setBannerFileOne(List<byte[]> bannerFileOne) {
-        this.bannerFileOne = bannerFileOne;
-    }
-
-    public byte[] getBannerFileTwo() {
-        return bannerFileTwo;
-    }
-
-    public void setBannerFileTwo(byte[] bannerFileTwo) {
-        this.bannerFileTwo = bannerFileTwo;
-    }
-
-    public byte[] getBannerFileThree() {
-        return bannerFileThree;
-    }
-
-    public void setBannerFileThree(byte[] bannerFileThree) {
-        this.bannerFileThree = bannerFileThree;
-    }
-
-    public byte[] getBannerFileFour() {
-        return bannerFileFour;
-    }
-
-    public void setBannerFileFour(byte[] bannerFileFour) {
-        this.bannerFileFour = bannerFileFour;
-    }
-
-    @Override
-    public String toString() {
-        return "BannerEntity{" +
-                "id=" + id +
-                ", pageName='" + pageName + '\'' +
-                ", header='" + header + '\'' +
-                ", text='" + text + '\'' +
-                ", hasImage1=" + (bannerFileOne != null) +
-                ", hasImage2=" + (bannerFileTwo != null) +
-                ", hasImage3=" + (bannerFileThree != null) +
-                ", hasImage4=" + (bannerFileFour != null) +
-                '}';
-    }
 }
+ 

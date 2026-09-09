@@ -2,6 +2,7 @@ package com.gs.greenspace.controller;
 
 import com.gs.greenspace.dto.request.ProjectRequestDto;
 import com.gs.greenspace.dto.response.ProjectResponseDto;
+
 import com.gs.greenspace.service.ProjectService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -179,5 +180,15 @@ public class ProjectsController {
 
         projectService.deleteProject(id);
         return ResponseEntity.ok("Project with id " + id + " deleted successfully.");
+    }
+
+
+    @GetMapping("/{id}/image/{slot}")
+    public ResponseEntity<byte[]> getImage(@PathVariable Long id, @PathVariable String slot) {
+        byte[] imageBytes = projectService.getProjectImage(id, slot);
+        if (imageBytes == null) return ResponseEntity.notFound().build();
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_JPEG)
+                .body(imageBytes);
     }
 }

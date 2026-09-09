@@ -10,8 +10,6 @@ public class ProjectResponseDto {
 
     private String category;
 
-    // Images returned as Base64-encoded strings so the frontend can render them
-    // directly via: <img src="data:image/jpeg;base64,{mainImage}" />
     private String mainImage;
 
     private String subImage1;
